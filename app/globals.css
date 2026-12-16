@@ -1,27 +1,44 @@
 @import "tailwindcss";
+
 @theme {
- --color-primary: #a5422b;
- --color-primary-hover: #86351f;
- --color-on-primary: #ffffff;
- --color-surface: #ffffff;
- --color-canvas: #f7f5f2;
- --color-muted: #eee9e2;
- --color-line: #d8d1c8;
- --color-ink: #25231f;
- --color-secondary: #625b52;
- --color-danger: #a52121;
- --color-success: #276445;
- --radius-control: 0.65rem;
- --radius-card: 1.1rem;
- --text-display: clamp(2rem, 5vw, 3.6rem);
- --text-title: 1.5rem;
- --text-body: 1rem;
- --text-caption: 0.875rem;
- --shadow-card: 0 5px 25px rgb(37 35 31 / 0.05);
+  --color-primary: #4169e1;
+  --color-primary-hover: #3458c8;
+  --color-primary-soft: #eef2ff;
+  --color-on-primary: #ffffff;
+  --color-surface: #ffffff;
+  --color-canvas: #f4f6fb;
+  --color-muted: #f1f4fa;
+  --color-line: #e5eaf3;
+  --color-ink: #202a41;
+  --color-secondary: #737f96;
+  --color-danger: #b6424a;
+  --color-danger-soft: #fff0ef;
+  --color-success: #23845b;
+  --color-success-soft: #e9f7ef;
+  --color-warning: #b86a18;
+  --color-warning-soft: #fff3dc;
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --text-page: 1.5rem;
+  --text-section: 1rem;
+  --text-body: 0.875rem;
+  --text-caption: 0.75rem;
+  --shadow-card: 0 2px 12px rgb(34 55 96 / 0.06);
 }
-body { margin: 0; background: var(--color-canvas); color: var(--color-ink); font-family: Arial, sans-serif; }
+
 * { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
 button, input, select, textarea { font: inherit; }
-input, select, textarea { width:100%; border:1px solid var(--color-line); border-radius:var(--radius-control); padding:0.7rem; background:var(--color-surface); }
+input, select, textarea {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
 a, button { touch-action: manipulation; }
-label { display:block; }
