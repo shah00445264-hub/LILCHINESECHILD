@@ -66,7 +66,7 @@ function Dashboard() {
           <div className="mt-4 flex flex-wrap gap-2" aria-label="Частые симптомы">
             {["Рвота", "Вялость", "Не ест", "Хромает"].map((symptom) => <span className="rounded-control border border-line px-3 py-2 text-caption text-secondary" key={symptom}>{symptom}</span>)}
           </div>
-          <Link className="mt-4 flex min-h-11 items-center justify-center rounded-control bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover" href="/symptoms">Выбрать симптомы</Link>
+          <Link className="mt-4 flex min-h-11 items-center justify-center rounded-control bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover" href="/symptoms">Проверить симптомы питомца</Link>
         </section>
 
         <Link className="flex min-h-36 flex-col justify-between rounded-card bg-primary p-5 text-on-primary shadow-card sm:p-6" href="/?state=empty">
