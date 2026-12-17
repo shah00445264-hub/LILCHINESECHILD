@@ -7,7 +7,7 @@ const otherSymptoms = ["Рвота", "Вялость", "Не ест", "Хром�
 function Choice({ label, tone }: { label: string; tone: "urgent" | "normal" }) {
   return (
     <label className={`relative cursor-pointer rounded-pill border px-3 py-1.5 text-caption leading-caption ${tone === "urgent" ? "border-danger/15 bg-danger-soft text-danger" : "border-line bg-surface text-secondary"} has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:checked]:text-primary`}>
-      <input className="peer sr-only" name="symptom" type="checkbox" value={label} />
+      <input className="peer sr-only" type="checkbox" value={label} />
       {label}
     </label>
   );
@@ -22,12 +22,12 @@ function FormState({ state }: { state: "error" | "success" }) {
           <p className="text-caption font-semibold uppercase tracking-wide text-danger">Не отправлено</p>
           <h1 className="mt-2 text-section font-bold leading-section">Не удалось сохранить симптомы</h1>
           <p className="mt-2 text-body leading-body text-secondary">Проверьте соединение и попробуйте ещё раз.</p>
-          <Link className="mt-4 inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 text-button font-semibold text-on-primary" href="/symptoms">Вернуться к анкете</Link>
+          <Link className="mt-4 inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 text-button font-semibold text-on-primary" href="/symptoms?state=ready">Вернуться к анкете</Link>
         </> : <>
           <span className="flex size-10 items-center justify-center rounded-pill bg-success-soft text-title font-bold text-success" aria-hidden="true">✓</span>
           <h1 className="mt-3 text-section font-bold leading-section">Симптомы сохранены</h1>
           <p className="mt-2 text-body leading-body text-secondary">Анкета поможет подготовиться к разговору с ветеринаром. Она не ставит диагноз и не заменяет консультацию.</p>
-          <Link className="mt-4 inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 text-button font-semibold text-on-primary" href="/">На главную</Link>
+          <Link className="mt-4 inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 text-button font-semibold text-on-primary" href="/?state=success">На главную</Link>
         </>}
       </section>
       <div className="mx-auto mt-8 h-1 w-32 rounded-pill bg-ink" aria-hidden="true" />
@@ -60,7 +60,7 @@ function SymptomForm() {
       </section>
 
       <label className="mt-4 block text-label font-semibold leading-label" htmlFor="details">Комментарий</label>
-      <textarea className="mt-2 min-h-28 w-full rounded-card border border-line bg-surface p-3 text-caption leading-caption" id="details" name="details" placeholder="Опишите проблему или детали" />
+      <textarea className="mt-2 min-h-28 w-full rounded-card border border-line bg-surface p-3 text-caption leading-caption" id="details" placeholder="Опишите проблему или детали" />
 
       <div className="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[402px] bg-canvas px-4 pb-2 pt-3">
         <button className="flex min-h-12 w-full items-center justify-center rounded-control bg-primary px-4 text-button font-semibold text-on-primary hover:bg-primary-hover" form="symptoms-form" type="submit">Далее</button>
@@ -78,7 +78,7 @@ export function SymptomsScreen({ state }: { state: string }) {
     <div className="mx-auto min-h-screen w-full max-w-[402px] bg-canvas px-4 pb-24 pt-3">
       <StatusBar />
       <header className="mt-5 flex items-center gap-3">
-        <Link aria-label="Назад на главную" className="flex size-8 items-center justify-center rounded-pill bg-surface text-ink" href="/">
+        <Link aria-label="Назад на главную" className="flex size-8 items-center justify-center rounded-pill bg-surface text-ink" href="/?state=success">
           <Icon className="size-4 rotate-180" name="arrow" />
         </Link>
         <h1 className="text-title font-bold leading-section">Выбор симптомов</h1>

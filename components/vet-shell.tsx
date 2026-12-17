@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const navigation = [
-  { label: "Главная", icon: "home", href: "/" },
-  { label: "Записи", icon: "calendar", href: "/?state=empty" },
-  { label: "Питомец", icon: "paw", href: "/" },
+  { label: "Главная", icon: "home", href: "/?state=success" },
+  { label: "Записи", icon: "calendar", href: "/" },
+  { label: "Питомец", icon: "paw", href: "/?state=success" },
   { label: "Профиль", icon: "user", href: "/" },
 ];
 
@@ -44,7 +44,7 @@ export function VetShell({ children }: { children: React.ReactNode }) {
       <header className="px-4 pt-3">
         <StatusBar />
         <div className="mt-4 flex items-center justify-between">
-          <Link aria-label="Профиль питомца Барсик" className="flex items-center gap-3" href="/">
+          <Link aria-label="Профиль питомца Барсик" className="flex items-center gap-3" href="/?state=success">
             <span className="flex size-10 items-center justify-center rounded-pill bg-primary-soft text-primary"><Icon className="size-6" name="cat" /></span>
             <span><span className="block text-section font-bold leading-section">Барсик</span><span className="block text-caption leading-caption text-secondary">Кот, 6 лет</span></span>
           </Link>

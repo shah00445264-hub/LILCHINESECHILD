@@ -4,8 +4,8 @@ test("стартовый экран и запрос к серверу досту
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Мой цифровой продукт" }),
+    page.getByRole("heading", { name: "Вход в Vet" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Проверить серверный маршрут" }).click();
+  await page.goto("/api/health");
   await expect(page.locator("body")).toContainText('"ok":true');
 });

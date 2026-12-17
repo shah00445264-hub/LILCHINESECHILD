@@ -11,11 +11,11 @@ const captures = [
       screen: "home",
       state,
       width,
-      path: state === "success" ? "/" : `/?state=${state}`,
+      path: `/?state=${state}`,
     })),
   ),
   ...[
-    { state: "ready", path: "/symptoms" },
+    { state: "ready", path: "/symptoms?state=ready" },
     { state: "error", path: "/symptoms?state=error" },
     { state: "success", path: "/symptoms?state=success" },
   ].map(({ state, path }) => ({ screen: "symptoms", state, width: 375, path })),

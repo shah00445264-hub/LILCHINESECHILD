@@ -1,0 +1,28 @@
+@reference "../app/globals.css";
+
+.cabinet {
+  @apply text-label leading-label text-ink;
+  overflow-wrap: anywhere;
+}
+.cabinet h1 { @apply text-title font-bold leading-section; }
+.cabinet h2 { @apply text-section font-bold leading-subsection; }
+.cabinet .panel {
+  @apply flex flex-col gap-3 rounded-card border border-line bg-surface p-4 shadow-card;
+}
+.cabinet label, .cabinet legend { @apply min-w-0 font-semibold; }
+.cabinet :is(input:not([type=checkbox]), select, textarea) {
+  @apply mt-1 block min-h-11 w-full min-w-0 px-3 text-body font-normal;
+}
+.cabinet button {
+  @apply min-h-11 cursor-pointer rounded-control font-semibold disabled:cursor-default disabled:opacity-60;
+}
+.cabinet .primary { @apply w-full bg-primary px-4 text-button text-on-primary hover:bg-primary-hover; }
+.cabinet .secondary { @apply w-full border border-line bg-surface px-3 hover:bg-muted; }
+.cabinet .link { @apply px-2 text-primary hover:underline; }
+.cabinet .notice { @apply rounded-control bg-danger-soft p-3 text-danger; }
+.cabinet .choice {
+  @apply relative cursor-pointer rounded-pill border border-line px-3 py-2 font-medium;
+}
+.cabinet .urgent { @apply border-danger/15 bg-danger-soft text-danger; }
+.cabinet .choice:has(:checked) { @apply border-primary bg-primary-soft text-primary; }
+.cabinet :focus-visible, .cabinet .choice:has(:focus-visible) { @apply outline-2 outline-offset-2 outline-primary; }

@@ -18,7 +18,7 @@ function StateMessage({ state }: { state: "empty" | "error" }) {
         <span className="mx-auto flex size-12 items-center justify-center rounded-pill bg-primary-soft text-primary"><Icon className="size-6" name="paw" /></span>
         <h1 className="mt-3 text-section font-bold leading-section" id="empty-title">Добавьте питомца</h1>
         <p className="mx-auto mt-2 max-w-prose text-body leading-body text-secondary">Здесь появятся его карточка, симптомы и записи к врачу.</p>
-        <Link className="mt-4 inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-5 text-button font-semibold text-on-primary hover:bg-primary-hover" href="/symptoms">Продолжить без профиля</Link>
+        <Link className="mt-4 inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-5 text-button font-semibold text-on-primary hover:bg-primary-hover" href="/symptoms?state=ready">Продолжить без профиля</Link>
       </section>
     );
   }
@@ -52,7 +52,7 @@ function Dashboard() {
         <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Частые симптомы">
           {["Рвота", "Вялость", "Не ест", "Хромает"].map((symptom, index) => <span className={`rounded-pill border px-2.5 py-1.5 text-caption leading-caption ${index === 0 ? "border-primary bg-primary-soft text-primary" : "border-line bg-surface text-secondary"}`} key={symptom}>{symptom}</span>)}
         </div>
-        <Link className="mt-2.5 flex min-h-10 items-center justify-center rounded-control bg-primary px-4 text-button font-semibold text-on-primary hover:bg-primary-hover" href="/symptoms">Выбрать симптомы</Link>
+        <Link className="mt-2.5 flex min-h-10 items-center justify-center rounded-control bg-primary px-4 text-button font-semibold text-on-primary hover:bg-primary-hover" href="/symptoms?state=ready">Выбрать симптомы</Link>
       </section>
 
       <Link className="flex min-h-20 items-center justify-between rounded-card bg-primary px-3.5 py-3 text-on-primary shadow-card" href="/?state=empty">
@@ -73,7 +73,7 @@ function Dashboard() {
         </div>
         <div className="grid grid-cols-3 gap-2">
           {specialties.map(([icon, name]) => (
-            <Link className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-card border border-line bg-surface p-2 text-center shadow-card" href="/symptoms" key={name}>
+            <Link className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-card border border-line bg-surface p-2 text-center shadow-card" href="/symptoms?state=ready" key={name}>
               <span className="flex size-8 items-center justify-center rounded-control bg-primary-soft text-primary"><Icon className="size-5" name={icon} /></span>
               <span className="text-micro font-medium leading-4 text-ink">{name}</span>
             </Link>
