@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Icon, StatusBar } from "@/components/vet-shell";
 
@@ -36,8 +39,19 @@ function FormState({ state }: { state: "error" | "success" }) {
 }
 
 function SymptomForm() {
+  const [warning, setWarning] = useState("");
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    if (!event.currentTarget.querySelector('input[type="checkbox"]:checked')) {
+      event.preventDefault();
+      setWarning("Выберите хотя бы один симптом.");
+      return;
+    }
+    setWarning("");
+  }
+
   return (
-    <form action="/symptoms" className="mt-5" id="symptoms-form" method="get">
+    <form action="/symptoms" className="mt-5" id="symptoms-form" method="get" onSubmit={submit}>
       <input name="state" type="hidden" value="success" />
       <h2 className="text-section font-bold leading-section">Что случилось с Барсиком?</h2>
       <p className="mt-1 text-label leading-label text-secondary">Выберите главное, можно несколько</p>
@@ -61,6 +75,8 @@ function SymptomForm() {
 
       <label className="mt-4 block text-label font-semibold leading-label" htmlFor="details">Комментарий</label>
       <textarea className="mt-2 min-h-28 w-full rounded-card border border-line bg-surface p-3 text-caption leading-caption" id="details" placeholder="Опишите проблему или детали" />
+
+      {warning && <p className="mt-3 text-caption text-danger" role="alert">{warning}</p>}
 
       <div className="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-[402px] bg-canvas px-4 pb-2 pt-3">
         <button className="flex min-h-12 w-full items-center justify-center rounded-control bg-primary px-4 text-button font-semibold text-on-primary hover:bg-primary-hover" form="symptoms-form" type="submit">Далее</button>
