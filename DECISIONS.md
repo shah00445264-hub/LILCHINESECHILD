@@ -67,6 +67,14 @@
 
 Решение: использовать Vercel Runtime Logs без стороннего SDK. `/api/health` проверяет Supabase Auth и пишет структурированное событие при сбое.
 Предложил: агент в рамках плана.
-Исход: добавлено в код; production-событие и скриншот ожидают Vercel Preview.
+Исход: событие проверено в изолированном Preview; настройки проекта и Production не менялись.
 Почему: Vercel собирает `console.error` в Runtime Logs, а событие не содержит учётных данных или сведений о питомце.
-Проверка: локальный health-check и сборка; ручная проверка в Vercel после preview.
+Проверка: deployment `dpl_Hb7eBViaFx5p25kKNyLf5wMh3bMo`, `GET /api/health` → HTTP 503; в Runtime Logs появилась ошибка `vet.health_check_failed` с причиной `network_error` в `2026-12-18 00:10:01 UTC`. Здоровые Preview и Production после этого вернули `ok: true`.
+
+## 18 декабря 2026 · КТ4 · Учебный production rollback
+
+Решение: проверить rollback и восстановление alias Production без изменения кода приложения.
+Предложил: агент в рамках задания.
+Исход: откат выполнен на предыдущий production deployment `dpl_6nTtDfEKe8ZykcexzsKs33gitiwB`, затем текущая версия `dpl_3eTmKcXz1YhzFPhtY5P8CSdie4Ak` восстановлена через Promote.
+Почему: до проверки в истории был только один production deployment; второй идентичный deployment создал безопасную предыдущую точку для проверки.
+Проверка: alias `vet-mauve.vercel.app` восстановлен; `/api/health` вернул `ok: true`. Подробности и ссылки записаны в `docs/deployment.md`.
