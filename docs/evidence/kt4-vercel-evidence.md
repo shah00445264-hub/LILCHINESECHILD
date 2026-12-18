@@ -20,6 +20,7 @@
 - [Тестовый Preview deployment](https://vercel.com/llchinesechild/vet/Hb7eBViaFx5p25kKNyLf5wMh3bMo)
 - [Runtime Logs проекта](https://vercel.com/llchinesechild/vet/logs)
 - Фильтр в Logs: Environment `Preview`, Deployment `dpl_Hb7eBViaFx5p25kKNyLf5wMh3bMo`, Level `Error`.
+- Скриншот события: [kt4-vercel-runtime-log.png](kt4-vercel-runtime-log.png).
 
 После проверки создан чистый Preview без временного URL: [здоровый Preview](https://vercel.com/llchinesechild/vet/Cm5KZa1aDHHYUfPmru1wL7X4iKDP). Его `/api/health` и Production `/api/health` проверены повторно; оба ответа содержали `ok: true`.
 
