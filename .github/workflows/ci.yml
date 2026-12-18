@@ -1,9 +1,9 @@
-name: checks
-on: [push, pull_request]
+name: KT4 red reproduction (pre-fix code)
+on: [push]
 permissions:
   contents: read
 jobs:
-  verify:
+  reproduce:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -12,13 +12,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - name: Run regression test against the pre-fix code
+        run: npm run test:e2e -- tests/e2e/symptoms.spec.ts --retries=0
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-results
+          name: red-reproduction-result
           path: test-results/
